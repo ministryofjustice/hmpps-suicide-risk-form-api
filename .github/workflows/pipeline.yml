@@ -33,7 +33,7 @@ jobs:
       matrix:
         environments: ['dev', 'preprod', 'prod']
     name: helm lint
-    uses: ministryofjustice/hmpps-github-actions/.github/workflows/test_helm_lint.yml@b9374f6f9203795af3cc3f2246c5019680e4464d # v2.23.7
+    uses: ministryofjustice/hmpps-github-actions/.github/workflows/test_helm_lint.yml@7ad2baf9691297bf1052df0d33d65fdd01165ebf # v2.23.10
     secrets: inherit
     with:
       environment: ${{ matrix.environments }}
@@ -109,7 +109,7 @@ jobs:
       packages: write
       id-token: write
       attestations: write
-    uses: ministryofjustice/hmpps-github-actions/.github/workflows/docker_build.yml@b9374f6f9203795af3cc3f2246c5019680e4464d # v2.23.7
+    uses: ministryofjustice/hmpps-github-actions/.github/workflows/docker_build.yml@7ad2baf9691297bf1052df0d33d65fdd01165ebf # v2.23.10
     needs:
       - kotlin_validate
     with:
@@ -125,7 +125,7 @@ jobs:
       - build
       - helm_lint
       - kotlin_validate
-    uses: ministryofjustice/hmpps-github-actions/.github/workflows/deploy_env.yml@b9374f6f9203795af3cc3f2246c5019680e4464d # v2.23.7
+    uses: ministryofjustice/hmpps-github-actions/.github/workflows/deploy_env.yml@7ad2baf9691297bf1052df0d33d65fdd01165ebf # v2.23.10
     secrets: inherit
     with:
       environment: 'dev'
@@ -135,7 +135,7 @@ jobs:
     needs:
       - build
       - deploy_dev
-    uses: ministryofjustice/hmpps-github-actions/.github/workflows/deploy_env.yml@b9374f6f9203795af3cc3f2246c5019680e4464d # v2.23.7
+    uses: ministryofjustice/hmpps-github-actions/.github/workflows/deploy_env.yml@7ad2baf9691297bf1052df0d33d65fdd01165ebf # v2.23.10
     secrets: inherit
     with:
       environment: 'preprod'
@@ -145,7 +145,7 @@ jobs:
     needs:
       - build
       - deploy_preprod
-    uses: ministryofjustice/hmpps-github-actions/.github/workflows/deploy_env.yml@b9374f6f9203795af3cc3f2246c5019680e4464d # v2.23.7
+    uses: ministryofjustice/hmpps-github-actions/.github/workflows/deploy_env.yml@7ad2baf9691297bf1052df0d33d65fdd01165ebf # v2.23.10
     secrets: inherit
     with:
       environment: 'prod'
